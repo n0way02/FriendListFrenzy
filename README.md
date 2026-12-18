@@ -1,33 +1,52 @@
-# FriendList Frenzy
+<p align="center">
+  <img src="images/icon.png" alt="FriendList Frenzy Icon" width="128" height="128" />
+</p>
 
-**A modern, upgraded FFXIV Friend List manager for Dalamud — featuring instant search, custom groups, nicknames, color tags, notes, Last Seen tracking, protected favorites, and safe Bulk Friend Removal.**
+<h1 align="center">FriendList Frenzy</h1>
+
+<p align="center">
+  <strong>Modern FFXIV Friend List Manager with Native In-Game Friend Groups, Bulk Sync &amp; Safe Bulk Removal</strong><br/>
+  Organize your Friend List effortlessly with instant search, nicknames, color tags, Last Seen tracking, and protected favorites.
+</p>
+
+<p align="center">
+  <a href="https://n0wayplugins.discloud.app"><img src="https://img.shields.io/badge/Hub-n0way_Plugins-6410C9?style=for-the-badge" alt="n0way Plugins Hub" /></a>
+  <img src="https://img.shields.io/badge/Dalamud-API_15-FFE600?style=for-the-badge" alt="API 15" />
+  <a href="https://ko-fi.com/n0way02"><img src="https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
+  <a href="https://github.com/n0way02/FriendListFrenzy/issues/new"><img src="https://img.shields.io/badge/Report-Issue-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Report Issue" /></a>
+</p>
 
 ---
 
-## Key Features
+## Features
 
-- **Bulk Friend Removal (Batch Queue):** Select multiple friends (or click *Select Offline* / *Select Visible*) and remove them automatically one by one at a safe, configurable pace — with live progress bar, Pause/Resume, Cancel, and triple safety verification (ContentId + ContextMenu label + exact target name check in FFXIV's confirmation dialog).
-- **Protected Favorites (`★`):** Star important friends to lock them so they can never be accidentally selected for bulk removal.
-- **Custom Groups & Color Coding:** Create unlimited groups (e.g. *Favorites*, *Free Company*, *Static*, *To Remove*) with custom colors, plus per-friend custom name colors.
-- **Nicknames & Personal Notes:** Remember who everyone is with custom nicknames and hoverable notes.
-- **Automatic Last Seen Online Tracking:** Passively records when each friend was last seen online so you can easily spot inactive entries.
-- **Fast Search & Filtering:** Filter by Name, Nickname, World, FC Tag, Zone, Note, Online/Offline status, Protected status, or Custom Group.
-- **Bilingual UI (EN / PT-BR):** Defaults to English with instant one-click switching to Portuguese.
+- **Native In-Game Friend Groups & Bulk Sync:** Automatically recognizes your native FFXIV Friend Groups and lets you add, move, or remove friends across groups in bulk.
+- **Safe One-by-One Bulk Removal:** Clean up inactive friends safely with built-in **Protected Favorites (★)** lock to prevent accidental removal.
+- **Custom Organization:** Add nicknames, personal notes, custom color tags, and track **Last Seen** online status.
+- **Instant Filtering & Bilingual UI:** Filter by world, online status, FC, or group in **English & Portuguese (PT-BR)**.
 
 ---
 
-## Installation (Dalamud Custom Repository)
+## Installation
 
-Add the unified **n0way02** Dalamud repository in `/xlsettings` → **Experimental** → **Custom Plugin Repositories**:
-
-```text
-https://raw.githubusercontent.com/n0way02/DalamudPlugins/main/pluginmaster.json
-```
-
-Then open `/xlplugins`, search for **FriendList Frenzy**, and click **Install**.
+1. In-game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, add:
+   ```
+   https://n0wayplugins.discloud.app/repo.json
+   ```
+3. Click **`+`** and **Save**.
+4. Open `/xlplugins`, search for **FriendList Frenzy**, and install!
 
 ---
 
 ## Commands
 
-- `/flf` or `/friendlistfrenzy` — Open/close FriendList Frenzy.
+| Command | Description |
+| --- | --- |
+| `/flf` or `/friendlistfrenzy` | Open or close FriendList Frenzy |
+
+---
+
+## Support & More Plugins
+
+Part of the **[n0way Plugins](https://n0wayplugins.discloud.app)** collection. If you enjoy FriendList Frenzy, consider supporting development on **[Ko-fi](https://ko-fi.com/n0way02)**!
