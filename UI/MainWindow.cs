@@ -186,13 +186,18 @@ public sealed class MainWindow : Window
         ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(1f, 0.94f, 0.35f, 1f));
         ImGui.PushStyleColor(ImGuiCol.Text, Theme.BgDark);
         if (ImGui.Button($"{kofiText}##HdrKofi", new Vector2(kofiW, 0)))
-        {
-            try { Process.Start(new ProcessStartInfo(KofiUrl) { UseShellExecute = true }); }
-            catch { /* ignore */ }
-        }
+            ImGui.OpenPopup("##FlfSupportMenu");
         ImGui.PopStyleColor(3);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(KofiUrl);
+            ImGui.SetTooltip("Support on Ko-fi or Patreon");
+        if (ImGui.BeginPopup("##FlfSupportMenu"))
+        {
+            if (ImGui.MenuItem("Ko-fi  (ko-fi.com/n0way02)"))
+                try { Process.Start(new ProcessStartInfo(KofiUrl) { UseShellExecute = true }); } catch { }
+            if (ImGui.MenuItem("Patreon  (patreon.com/cw/n0way02)"))
+                try { Process.Start(new ProcessStartInfo("https://www.patreon.com/cw/n0way02") { UseShellExecute = true }); } catch { }
+            ImGui.EndPopup();
+        }
 
         ImGui.Dummy(new Vector2(0, 4f * scale));
     }
