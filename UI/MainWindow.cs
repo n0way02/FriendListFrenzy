@@ -182,22 +182,14 @@ public sealed class MainWindow : Window
             ImGui.SetTooltip(L.T("Switch language (EN / PT-BR)", "Alternar idioma (EN / PT-BR)"));
 
         ImGui.SameLine();
-        ImGui.PushStyleColor(ImGuiCol.Button, Theme.YellowMain);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(1f, 0.94f, 0.35f, 1f));
-        ImGui.PushStyleColor(ImGuiCol.Text, Theme.BgDark);
-        if (ImGui.Button($"{kofiText}##HdrKofi", new Vector2(kofiW, 0)))
-            ImGui.OpenPopup("##FlfSupportMenu");
-        ImGui.PopStyleColor(3);
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Support on Ko-fi or Patreon");
-        if (ImGui.BeginPopup("##FlfSupportMenu"))
-        {
-            if (ImGui.MenuItem("Ko-fi  (ko-fi.com/n0way02)"))
-                try { Process.Start(new ProcessStartInfo(KofiUrl) { UseShellExecute = true }); } catch { }
-            if (ImGui.MenuItem("Patreon  (patreon.com/cw/n0way02)"))
-                try { Process.Start(new ProcessStartInfo("https://www.patreon.com/cw/n0way02") { UseShellExecute = true }); } catch { }
-            ImGui.EndPopup();
-        }
+        DrawSupportSplitPill(
+            "FlfSupport",
+            new Vector2(MathF.Max(82f * scale, kofiW), MathF.Max(28f * scale, ImGui.GetFrameHeight())),
+            L.T(
+                "FriendListFrenzy is 100% free, keeping your friend list organized and updated every patch takes ongoing work. Please consider supporting!",
+                "O FriendListFrenzy é 100% grátis, mas manter sua lista de amigos organizada e atualizada a cada patch dá trabalho. Considere apoiar!"),
+            () => { try { Process.Start(new ProcessStartInfo("https://www.patreon.com/cw/n0way02") { UseShellExecute = true }); } catch { } },
+            () => { try { Process.Start(new ProcessStartInfo(KofiUrl) { UseShellExecute = true }); } catch { } });
 
         ImGui.Dummy(new Vector2(0, 4f * scale));
     }
@@ -1235,5 +1227,69 @@ public sealed class MainWindow : Window
                        .ThenBy(f => f.Name, StringComparer.OrdinalIgnoreCase)
                        .ToList(),
         };
+    }
+
+    private static void DrawSupportSplitPill(string id, Vector2 size, string tooltipText, Action onPatreon, Action onKofi)
+    {
+        var pos = ImGui.GetCursorScreenPos();
+        var halfH = MathF.Floor(size.Y * 0.5f);
+        var botH = size.Y - halfH;
+        var dl = ImGui.GetWindowDrawList();
+        var rounding = MathF.Min(7f, halfH * 0.55f);
+
+        ImGui.BeginGroup();
+        var patreonClicked = ImGui.InvisibleButton($"##{id}_patreon", new Vector2(size.X, halfH));
+        var patreonHovered = ImGui.IsItemHovered();
+        var patreonActive = ImGui.IsItemActive();
+
+        ImGui.SetCursorScreenPos(new Vector2(pos.X, pos.Y + halfH));
+        var kofiClicked = ImGui.InvisibleButton($"##{id}_kofi", new Vector2(size.X, botH));
+        var kofiHovered = ImGui.IsItemHovered();
+        var kofiActive = ImGui.IsItemActive();
+        ImGui.EndGroup();
+
+        var patreonCol = patreonActive
+            ? ImGui.GetColorU32(new Vector4(0.38f, 0.16f, 0.78f, 1f))
+            : patreonHovered
+                ? ImGui.GetColorU32(new Vector4(0.58f, 0.33f, 1.00f, 1f))
+                : ImGui.GetColorU32(new Vector4(0.49f, 0.23f, 0.93f, 1f));
+
+        var kofiCol = kofiActive
+            ? ImGui.GetColorU32(new Vector4(0.84f, 0.70f, 0.04f, 1f))
+            : kofiHovered
+                ? ImGui.GetColorU32(new Vector4(1.00f, 0.90f, 0.30f, 1f))
+                : ImGui.GetColorU32(new Vector4(0.96f, 0.82f, 0.09f, 1f));
+
+        dl.AddRectFilled(pos, new Vector2(pos.X + size.X, pos.Y + halfH), patreonCol, rounding, ImDrawFlags.RoundCornersTop);
+        dl.AddRectFilled(new Vector2(pos.X, pos.Y + halfH), new Vector2(pos.X + size.X, pos.Y + size.Y), kofiCol, rounding, ImDrawFlags.RoundCornersBottom);
+        dl.AddLine(new Vector2(pos.X, pos.Y + halfH), new Vector2(pos.X + size.X, pos.Y + halfH), ImGui.GetColorU32(new Vector4(0f, 0f, 0f, 0.22f)), 1f);
+
+        var font = ImGui.GetFont();
+        var fontSize = ImGui.GetFontSize() * 0.82f;
+        var white = ImGui.GetColorU32(new Vector4(1f, 1f, 1f, 1f));
+        var scaleRatio = fontSize / ImGui.GetFontSize();
+
+        var pSize = ImGui.CalcTextSize("Patreon") * scaleRatio;
+        dl.AddText(font, fontSize, new Vector2(pos.X + (size.X - pSize.X) * 0.5f, pos.Y + (halfH - pSize.Y) * 0.5f), white, "Patreon");
+
+        var kSize = ImGui.CalcTextSize("Ko-Fi") * scaleRatio;
+        var darkText = ImGui.GetColorU32(new Vector4(0.09f, 0.04f, 0.15f, 1f));
+        dl.AddText(font, fontSize, new Vector2(pos.X + (size.X - kSize.X) * 0.5f, pos.Y + halfH + (botH - kSize.Y) * 0.5f), darkText, "Ko-Fi");
+
+        if (patreonHovered || kofiHovered)
+        {
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(12f, 8f));
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 6f);
+            ImGui.PushStyleColor(ImGuiCol.PopupBg, new Vector4(0.08f, 0.08f, 0.11f, 0.96f));
+            ImGui.PushStyleColor(ImGuiCol.Border, new Vector4(1f, 1f, 1f, 0.16f));
+            ImGui.BeginTooltip();
+            ImGui.TextUnformatted(tooltipText);
+            ImGui.EndTooltip();
+            ImGui.PopStyleColor(2);
+            ImGui.PopStyleVar(2);
+        }
+
+        if (patreonClicked) onPatreon();
+        if (kofiClicked) onKofi();
     }
 }
