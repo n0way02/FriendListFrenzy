@@ -146,17 +146,18 @@ public sealed class MainWindow : Window
             UiControls.DrawPillBadge(L.T($"♥ {protectedCount} Protected", $"♥ {protectedCount} Protegidos"), Theme.YellowMain);
         }
 
-        // Right-aligned utility buttons: Refresh | EN/PT-BR | ♥ Support Me
+        // Right-aligned utility buttons: Refresh | Report Bug | EN/PT-BR | Support Pill
         var refreshText = L.T("Refresh", "Atualizar");
+        var bugText = L.T("Report Bug", "Reportar Bug");
         var langText = L.IsPt ? "PT-BR" : "EN";
-        var kofiText = L.T("♥ Support Me", "♥ Apoie");
 
         var padX = ImGui.GetStyle().FramePadding.X * 2f;
         var spacing = ImGui.GetStyle().ItemSpacing.X;
         var refreshW = ImGui.CalcTextSize(refreshText).X + padX + 4f * scale;
+        var bugW = ImGui.CalcTextSize(bugText).X + padX + 4f * scale;
         var langW = ImGui.CalcTextSize(langText).X + padX + 4f * scale;
-        var kofiW = ImGui.CalcTextSize(kofiText).X + padX + 6f * scale;
-        var totalRightW = refreshW + langW + kofiW + spacing * 2f;
+        var kofiW = 84f * scale;
+        var totalRightW = refreshW + bugW + langW + kofiW + spacing * 3f;
 
         var rightX = ImGui.GetWindowContentRegionMax().X - totalRightW;
         if (rightX > ImGui.GetCursorPosX())
@@ -171,6 +172,15 @@ public sealed class MainWindow : Window
             Plugin.Friends.RequestRefresh();
             Plugin.Friends.RefreshFromMemory();
         }
+        ImGui.SameLine();
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(0.72f, 0.22f, 0.22f, 1f));
+        if (ImGui.Button($"{bugText}##HdrBug", new Vector2(bugW, 0)))
+        {
+            try { Process.Start(new ProcessStartInfo("https://github.com/n0way02/FriendListFrenzy/issues/new") { UseShellExecute = true }); } catch { }
+        }
+        ImGui.PopStyleColor();
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(L.T("Open GitHub Issues to report a bug or suggest a feature", "Abrir GitHub Issues para reportar um bug ou sugerir melhoria"));
         ImGui.SameLine();
         if (ImGui.Button($"{langText}##HdrLang", new Vector2(langW, 0)))
         {
