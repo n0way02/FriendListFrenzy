@@ -154,10 +154,11 @@ public sealed class MainWindow : Window
         var padX = ImGui.GetStyle().FramePadding.X * 2f;
         var spacing = ImGui.GetStyle().ItemSpacing.X;
         var refreshW = ImGui.CalcTextSize(refreshText).X + padX + 4f * scale;
+        var discordW = ImGui.CalcTextSize("Discord").X + padX + 4f * scale;
         var bugW = ImGui.CalcTextSize(bugText).X + padX + 4f * scale;
         var langW = ImGui.CalcTextSize(langText).X + padX + 4f * scale;
         var kofiW = 84f * scale;
-        var totalRightW = refreshW + bugW + langW + kofiW + spacing * 3f;
+        var totalRightW = refreshW + discordW + bugW + langW + kofiW + spacing * 4f;
 
         var rightX = ImGui.GetWindowContentRegionMax().X - totalRightW;
         if (rightX > ImGui.GetCursorPosX())
@@ -172,6 +173,16 @@ public sealed class MainWindow : Window
             Plugin.Friends.RequestRefresh();
             Plugin.Friends.RefreshFromMemory();
         }
+        ImGui.SameLine();
+        ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.24f, 0.27f, 0.65f, 0.92f));
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(0.35f, 0.40f, 0.95f, 1f));
+        if (ImGui.Button("Discord##HdrDiscord", new Vector2(discordW, 0)))
+        {
+            try { Process.Start(new ProcessStartInfo("https://discord.gg/GPPtXCNzDT") { UseShellExecute = true }); } catch { }
+        }
+        ImGui.PopStyleColor(2);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(L.T("Join the Frenzy Plugins Discord community!", "Entre no Discord oficial Frenzy Plugins!"));
         ImGui.SameLine();
         ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(0.72f, 0.22f, 0.22f, 1f));
         if (ImGui.Button($"{bugText}##HdrBug", new Vector2(bugW, 0)))
